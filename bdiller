@@ -1,0 +1,79 @@
+import re
+def cumlede_unlu_bul(cs):
+  cumle=cs.split('')
+  kelime_sayac=0
+  for kelime in cumle:
+    kelime_sayac+=1
+    print(kelime)
+    for harf in kelime:
+      if harf=='a' or harf=='e' or harf=='i' or harf=='ı' or harf=='o' or harf=='ö'or harf=='u' or harf=='ü'
+
+from pylab import *
+import matplotlib.pyplot as plt
+x = [2,-3,-1.5,3]
+y = [3,1,-2.5,-2]
+color=['m','g','r','b']
+fig = plt.figure()
+ax = fig.add_subplot(111)
+scatter(x,y, s=100 ,marker='o', c=color)
+
+for i in range(len(x)):
+
+left,right = ax.get_xlim()
+low,high = ax.get_ylim()
+arrow( left, 0, right -left, 0, length_includes_head = True, head_width = 0.15 )
+arrow( 0, low, 0, high-low, length_includes_head = True, head_width = 0.15 )
+xpoints = ypoints = ax.get_xlim()
+ax.plot(xpoints, ypoints, linestyle='-', color='k', lw=3, scalex=False, scaley=False)
+grid()
+show()
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+veri = {
+    "yorum": [
+        "Bu ürün harika",
+        "Hiç beğenmedim",
+        "Oldukça iyi, tavsiye ederim",
+        "Fena değil ama en iyisi değil",
+        "Şimdiye kadar aldığım en kötü şey",
+        "Bayıldım! Çok kullanışlı",
+        "Kötü değil ama daha iyi olabilirdi"
+    ],
+    "puan": [5, 1, 4, 3, 1, 5, 3]
+}
+
+df = pd.DataFrame(veri)
+
+df["kelime_sayısı"] = df["yorum"].apply(lambda x: len(x.split()))
+df["iyi_var"] = df["yorum"].apply(lambda x: 1 if "iyi" in x.lower() else 0)
+df["kötü_var"] = df["yorum"].apply(lambda x: 1 if "kötü" in x.lower() else 0)
+
+X = df[["kelime_sayısı", "iyi_var", "kötü_var"]]
+y = df["puan"]
+
+X_egitim, X_test, y_egitim, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+model = LinearRegression()
+model.fit(X_egitim, y_egitim)
+
+tahminler = model.predict(X_test)
+
+for i, tahmin in enumerate(tahminler):
+    print(f"Tahmin: {tahmin:.2f}, Gerçek: {y_test.values[i]}")
+
+url= 'www.cumhuriyet.com.tr/yasam/serdar-haydanli-kimdir-serdar-haydanli-tutuklandi-mi-2311894''
+url2= 'https://www.cumhuriyet.com.tr/yasam/serdar-haydanli-kimdir-serdar-haydanli-tutuklandi-mi-2311894'
+
+r = requests.get(url2)
+soup = BeautifulSoup(r.content, 'html.parser')
+list = soup.find_all("div", {"class": "f-cat f-item"})
+    def content(url):
+      tarih=''
+      title=''
+      icerik=''
+
+
+
